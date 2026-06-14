@@ -101,7 +101,8 @@ export default function App() {
       const proj = st?.report?.projectName ?? 'project';
       if (prog?.ok) setHasConverted(true); // reveal the dashboard for this session only
       if (prog?.ok && flows > 0) setBanner({ kind: 'ok', msg: `Converted "${proj}" — ${flows} flows, ${st?.report?.stepConversionRate ?? ''}% steps, 0 TODOs.` });
-      else if (prog?.ok) setBanner({ kind: 'err', msg: `Converted "${proj}" but 0 flows matched the scope. Leave Scope blank to convert everything.` });
+      else if (prog?.ok && scope.trim()) setBanner({ kind: 'err', msg: `Converted "${proj}" but 0 flows matched scope "${scope.trim()}". Check the scope prefix matches your Test Cases folder structure.` });
+      else if (prog?.ok) setBanner({ kind: 'err', msg: `Converted "${proj}" but found 0 flows. Make sure you uploaded the original Katalon Studio project zip (not the converted output). Check the Pipeline log for details.` });
       else setBanner({ kind: 'err', msg: prog?.error || 'Conversion failed — see the pipeline log.' });
       setView('dashboard'); setTab('overview');
     } catch (e) {

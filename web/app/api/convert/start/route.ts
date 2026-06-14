@@ -131,18 +131,44 @@ async function extractUpload(fileName: string, buf: Buffer): Promise<string> {
   fs.rmSync(dest, { recursive: true, force: true });
   fs.mkdirSync(dest, { recursive: true });
   fs.writeFileSync(zipPath, buf);
-  await new Promise<void>((resolve) => {
-    const p = spawn('tar', ['-xf', zipPath, '-C', dest], { shell: false });
-    p.on('error', () => resolve());
-    p.on('close', () => resolve());
+
+  // Extract the zip. Windows 'tar' (bsdtar) can handle .zip but only on newer builds;
+  // PowerShell's Expand-Archive is universally available on Windows 10+ and more reliable.
+  // On non-Windows (Linux/macOS CI), fall back to 'unzip' then 'tar'.
+  const isWin = process.platform === 'win32';
+  await new Promise<void>((resolve, reject) => {
+    let p: ReturnType<typeof spawn>;
+    if (isWin) {
+      // PowerShell Expand-Archive — handles .zip natively, exits non-zero on failure
+      p = spawn('powershell.exe', [
+        '-NoProfile', '-NonInteractive', '-Command',
+        `Expand-Archive -LiteralPath '${zipPath}' -DestinationPath '${dest}' -Force`,
+      ], { shell: false });
+    } else {
+      // Linux/macOS: prefer unzip, fall back to tar
+      p = spawn('unzip', ['-q', '-o', zipPath, '-d', dest], { shell: false });
+    }
+    let stderr = '';
+    p.stderr?.on('data', (d: Buffer) => { stderr += d.toString(); });
+    p.on('error', (e) => reject(new Error(`zip extract failed: ${e.message}`)));
+    p.on('close', (code) => {
+      if (code !== 0) reject(new Error(`zip extract exited ${code}: ${stderr.slice(0, 200)}`));
+      else resolve();
+    });
   });
+
+  // Walk the extracted tree (BFS) to find the Katalon project root — the directory that
+  // directly contains 'Object Repository', 'Test Cases', and 'Profiles' subdirectories.
   const markers = ['Object Repository', 'Test Cases', 'Profiles'];
-  const stack = [dest];
-  while (stack.length) {
-    const cur = stack.pop()!;
+  const queue = [dest];
+  while (queue.length) {
+    const cur = queue.shift()!;
     const entries = fs.readdirSync(cur, { withFileTypes: true });
-    if (markers.some((m) => entries.some((e) => e.isDirectory() && e.name === m))) return cur;
-    for (const e of entries) if (e.isDirectory()) stack.push(path.join(cur, e.name));
+    if (markers.every((m) => entries.some((e) => e.isDirectory() && e.name === m))) return cur;
+    for (const e of entries) if (e.isDirectory()) queue.push(path.join(cur, e.name));
   }
-  return dest;
+  throw new Error(
+    `No Katalon project root found in the uploaded zip (looked for folders: ${markers.join(', ')}). ` +
+    `Make sure you upload the original Katalon Studio project folder as a zip, not the converted Playwright output.`
+  );
 }
