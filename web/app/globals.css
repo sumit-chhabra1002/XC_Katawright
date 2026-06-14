@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0e1a;
+  --surface-1: #0f1422;
+  --surface-2: #141b2d;
+  --surface-3: #1b2440;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --brand-from: #6366f1;
+  --brand-to: #22d3ee;
+  --glow: 0 0 0 1px rgba(99, 102, 241, 0.4), 0 8px 30px -8px rgba(34, 211, 238, 0.35);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
+    radial-gradient(1000px 500px at -10% 110%, rgba(34, 211, 238, 0.08), transparent 60%),
+    var(--bg);
+  color: #c7d2e1;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .glass-hover:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.04); }
+  .brand-gradient { background: linear-gradient(135deg, var(--brand-from), var(--brand-to)); }
+  .brand-text {
+    background: linear-gradient(135deg, #818cf8, #22d3ee);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .ring-glow { box-shadow: var(--glow); }
+  .hairline { border: 1px solid var(--border); }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes pulse-soft { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+.animate-fade-up { animation: fade-up 0.4s ease both; }
+.skeleton { position: relative; overflow: hidden; background: var(--surface-2); }
+.skeleton::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  animation: shimmer 1.4s infinite;
+}

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 132 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xceedance">
+  <rect width="132" height="120" rx="20" fill="#ffffff"/>
+  <!-- X (left) -->
+  <line x1="20" y1="28" x2="74" y2="92" stroke="#16161c" stroke-width="20" stroke-linecap="round"/>
+  <line x1="74" y1="28" x2="20" y2="92" stroke="#16161c" stroke-width="20" stroke-linecap="round"/>
+  <!-- C (right, opening to the right) -->
+  <path d="M 110 36 A 30 30 0 1 0 110 84" fill="none" stroke="#16161c" stroke-width="18" stroke-linecap="round"/>
+  <!-- orange dot nested in the C -->
+  <circle cx="86" cy="60" r="16" fill="#F7A81B"/>
+</svg>

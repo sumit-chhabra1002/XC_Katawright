@@ -1,0 +1,18 @@
+{
+  "1cd93d29e96211ba": {
+    "className": "CommonUtils",
+    "method": "loader",
+    "signature": "",
+    "ts": "﻿await this.kw.waitForPageLoad();\nawait this.page.waitForTimeout(300);",
+    "note": "verified by QA",
+    "updatedAt": "2026-06-11T02:06:47.018Z"
+  },
+  "name:CommonUtils.loader": {
+    "className": "CommonUtils",
+    "method": "loader",
+    "signature": "",
+    "ts": "﻿await this.kw.waitForPageLoad();\nawait this.page.waitForTimeout(300);",
+    "note": "verified by QA",
+    "updatedAt": "2026-06-11T02:06:47.018Z"
+  }
+}

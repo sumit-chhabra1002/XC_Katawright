@@ -1,0 +1,45 @@
+# Node
+node_modules/
+.npm/
+
+# Build / generated output (NOT committed — users regenerate with the engine)
+output/
+output-claims/
+output-policy-fresh/
+*.tar.gz
+*.zip
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Next.js
+web/.next/
+web/out/
+
+# Playwright
+test-results/
+playwright-report/
+reports/html/
+reports/junit/
+
+# TypeScript output
+*.tsbuildinfo
+dist/
+
+# Dev logs
+*.log
+.dev.log
+.devserver*.log
